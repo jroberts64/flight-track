@@ -161,7 +161,8 @@ steps are in the README "Code sharing".
 
 - [x] AeroAPI calls proxied through the `aeroapi-lookup` Lambda; key never ships in the app.
 - [x] Cache AeroAPI by flightNumber+date (DynamoDB cache table + TTL).
-- [x] Scheduled `flight-refresh` Lambda + SNS push for status changes (off until
-      `ENABLE_PUSH=true` + APNs key; see README "Push notifications").
+- [x] Scheduled `flight-refresh` Lambda + SNS push for status changes (on by default and
+      needs the APNs key; `ENABLE_PUSH=false` skips it, as CI does. See README
+      "Push notifications").
 - [x] Cross-account `Flight` read access enforced at the row level via `viewers` +
       `ownersDefinedIn` (was previously owner-only, which actually blocked sharing).
