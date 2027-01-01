@@ -10,8 +10,8 @@ import { DynamoDBDocumentClient, QueryCommand, UpdateCommand } from '@aws-sdk/li
  * the email-ingest Lambda so there's one endpoint-minting path and one APNs
  * payload shape. Extracted from flight-refresh/handler.ts.
  *
- * Push is deploy-gated: when `platformAppArn` is undefined (ENABLE_PUSH not set
- * at deploy time) ensureEndpoint returns null and nothing is sent.
+ * Push is deploy-gated: when `platformAppArn` is undefined (deployed with
+ * ENABLE_PUSH=false) ensureEndpoint returns null and nothing is sent.
  */
 
 export interface PushConfig {

@@ -28,10 +28,9 @@ const INBOUND_RECIPIENT = 'decode@app.jack-roberts.com';
  *                    creates SNS endpoints lazily (the iOS app just writes a
  *                    DeviceToken row; the endpoint is made on first push).
  *
- * Push is provisioned ONLY when ENABLE_PUSH=true at deploy time (needs an Apple
- * Developer account + APNs .p8 key). Until then the backend deploys fine and
- * DeviceToken rows are stored without an SNS endpoint — so you can ship
- * everything else first.
+ * Push is provisioned unless ENABLE_PUSH=false at deploy time (needs an Apple
+ * Developer account + APNs .p8 key). With ENABLE_PUSH=false the backend deploys
+ * without the key and DeviceToken rows are stored without an SNS endpoint.
  */
 const backend = defineBackend({
   auth,
